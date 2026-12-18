@@ -62,7 +62,7 @@ main{background:var(--bleu);padding:40px max(5vw,16px) 80px;position:relative}
 <body>
 <div class="test">Version test de la refonte – pas encore en ligne. Les bières viennent de l'Espace brasserie (copie du jour).</div>
 <header class="top">
- <a class="logo" href="index.html"><img src="img/logo-icone.png" alt="" width="52" height="62"><b>La Brasserie<br>Stephanoise</b></a>
+ <a class="logo" href="index.html"><img src="../envoi-2/img/logo-icone.png" alt="" width="52" height="62"><b>La Brasserie<br>Stephanoise</b></a>
  <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
  <nav class="menu" id="menu">
   <a href="la-brasserie.html">La Brasserie</a>
@@ -96,8 +96,8 @@ const BOT=new Set(['manu','gambelle','quinarelle','machuree','pimpignole','cafi'
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col=c=>/^#[0-9a-fA-F]{6}$/.test(c||'')?c:'#00b8a0';
 const deg=d=>esc(String(d||'').replace('°','').trim())+'% Vol.';
-const bouteille=x=>BOT.has(x.id)?`<img src="img/b_${esc(x.id)}.webp" alt="Bouteille ${esc(x.nom)}" width="170" height="370" loading="lazy">`:
- `<span class="fb" role="img" aria-label="Bouteille ${esc(x.nom)}" style="--c:${col(x.couleur)}"><img src="img/b_manu.webp" alt="" width="170" height="370" loading="lazy"><b>${esc(x.nom.replace(/^(La |L'|L’|Le )/,'').toUpperCase())}</b></span>`;
+const bouteille=x=>BOT.has(x.id)?`<img src="../envoi-2/img/b_${esc(x.id)}.webp" alt="Bouteille ${esc(x.nom)}" width="170" height="370" loading="lazy">`:
+ `<span class="fb" role="img" aria-label="Bouteille ${esc(x.nom)}" style="--c:${col(x.couleur)}"><img src="../envoi-2/img/b_manu.webp" alt="" width="170" height="370" loading="lazy"><b>${esc(x.nom.replace(/^(La |L'|L’|Le )/,'').toUpperCase())}</b></span>`;
 const st=x=>{const t=(x.type||'').split(' · ')[0];const c=x.categorie||'';const l1=!t||t===c?esc(c):t.toLowerCase().startsWith(c.toLowerCase())?esc(t):esc(c)+' | '+esc(t);return l1+(x.degre?`<br>${x.bio?'Bio — ':''}${deg(x.degre)}`:'')};
 let B=[];
 function carte(x){return `<a class="carte" href="nos-bieres/${esc(x.slug)}.html"><span class="bt">${bouteille(x)}</span><span class="nom">${esc(x.nom)}</span>${x.nouveaute?'<span class="neuf">Nouveau</span>':''}<span class="st">${st(x)}</span><span class="ar">${esc(x.aromes||x.accroche)}</span></a>`}

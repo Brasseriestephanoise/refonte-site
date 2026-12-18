@@ -8,7 +8,7 @@ if(F){
  fetch('bieres.json').then(r=>r.json()).then(B=>{
   /* bières en fût toute l'année : format « fût 30 L » sans « sur commande » */
   const l=(Array.isArray(B)?B:[]).filter(x=>(x.formats||[]).some(f=>/^fût/i.test(f)&&!/commande/i.test(f))).sort((a,b)=>(a.famille===b.famille?0:a.famille==='Classiques'?-1:1)||(a.ordre||99)-(b.ordre||99));
-  F.innerHTML=l.filter(x=>BOT.has(x.id)).map(x=>`<a class="carte" href="nos-bieres/${esc(x.slug)}.html#fut"><img src="img/b_${esc(x.id)}.webp" alt="Bouteille ${esc(x.nom)}" width="170" height="370" loading="lazy"><span class="nom">${esc(x.nom)}</span><span class="st">${esc(x.categorie)}${x.type&&x.type!==x.categorie?' | '+esc(x.type.split(' · ')[0]):''}<br>${x.bio?'Bio — ':''}${esc(String(x.degre||'').replace('°','').trim())}% Vol.</span></a>`).join('');
+  F.innerHTML=l.filter(x=>BOT.has(x.id)).map(x=>`<a class="carte" href="nos-bieres/${esc(x.slug)}.html#fut"><img src="../envoi-2/img/b_${esc(x.id)}.webp" alt="Bouteille ${esc(x.nom)}" width="170" height="370" loading="lazy"><span class="nom">${esc(x.nom)}</span><span class="st">${esc(x.categorie)}${x.type&&x.type!==x.categorie?' | '+esc(x.type.split(' · ')[0]):''}<br>${x.bio?'Bio — ':''}${esc(String(x.degre||'').replace('°','').trim())}% Vol.</span></a>`).join('');
   const r=F.closest('.rang'),g=r.querySelector('.g'),d=r.querySelector('.d');
   const maj=()=>{g.hidden=F.scrollLeft<10;d.hidden=F.scrollLeft+F.clientWidth>=F.scrollWidth-10};
   const pas=s=>F.scrollBy({left:s*F.clientWidth*.9,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
