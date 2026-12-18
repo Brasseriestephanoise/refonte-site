@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nos bières – La Brasserie Stéphanoise</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<style>
+main{background:var(--bleu);padding:40px max(5vw,16px) 80px;position:relative}
+.fam{max-width:1180px;margin:0 auto 70px;text-align:center}
+.fam .sous{margin:10px auto 34px;max-width:46ch;font-size:15px;line-height:1.45}
+.rang{position:relative;padding:0 60px}
+.grille{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 4px 12px;justify-content:safe center}
+.grille::-webkit-scrollbar{display:none}
+.grille>.carte{flex:0 0 calc((100% - 3*28px)/4);scroll-snap-align:start}
+.defil{position:absolute;top:150px;z-index:3;width:52px;height:52px;border-radius:50%;border:0;background:var(--rose);color:var(--vert);font:700 28px/1 var(--titre);cursor:pointer;box-shadow:2px 2px 0 var(--vert2);display:grid;place-items:center}
+.defil.g{left:0}.defil.d{right:0}
+.defil:focus-visible{outline:3px solid var(--vert2);outline-offset:2px}
+.seul .carte .nom,.seul .carte .st,.seul .carte .ar{display:none}
+.seul .grille>.carte{flex-basis:170px}
+.note{max-width:40ch;margin:18px auto 0;font-size:15px;line-height:1.45}
+.cat{position:absolute;left:max(4vw,16px);top:24px;width:115px;height:115px;border-radius:50%;background:var(--rose);display:grid;place-items:center;text-decoration:none}
+.cat img{width:86px}
+.carte{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:none;text-align:center;width:100%;max-width:240px;display:flex;flex-direction:column;align-items:center}
+.carte .bt{height:370px;display:flex;align-items:flex-end;justify-content:center;transition:transform .2s}
+.carte:hover .bt,.carte:focus-visible .bt{transform:translateY(-6px)}
+.seul .neuf{margin-top:14px}
+.carte:focus-visible{outline:3px solid var(--vert2);outline-offset:6px}
+.carte img{height:370px;width:auto}.carte .bt>img,.carte .fb{transform:translateX(20%)}.carte .fb img{transform:none}
+.nom{display:inline-block;background:#fff;font:700 21px/1.15 var(--titre);text-transform:uppercase;color:var(--vert);padding:2px 8px;margin-top:26px}
+.st{font-weight:700;font-size:14px;line-height:1.4;margin-top:8px}
+.ar{font-size:14px;line-height:1.4;margin-top:8px;max-width:24ch}
+.neuf{display:inline-block;background:var(--rose);font-size:12px;font-weight:700;padding:1px 8px;margin-top:6px}
+.fb{position:relative;display:inline-block}.fb b{position:absolute;left:3%;right:43%;top:50%;bottom:9%;border-radius:2px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font:700 13px/1.05 var(--titre);padding:4px;overflow:hidden;overflow-wrap:anywhere}
+/* fiche */
+#fiche{position:fixed;inset:0;z-index:80;background:rgba(0,127,111,.25);display:grid;place-items:center;padding:16px;overflow:auto}
+#fiche .boite{background:var(--bg);max-width:860px;width:100%;display:grid;grid-template-columns:200px minmax(0,1fr);gap:28px;padding:32px;position:relative;box-shadow:6px 6px 0 var(--vert2);max-height:calc(100dvh - 32px);overflow:auto}
+#fiche .bt img{height:auto;width:100%;max-height:440px;object-fit:contain}
+#fiche h2{margin:0}
+#fiche .acc{font-weight:700;margin:6px 0 14px}
+#fiche p{margin:0 0 12px}
+#fiche dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;margin:18px 0;font-size:14px}
+#fiche dt{font-weight:700}
+#fiche dd{margin:0}
+.jauge{display:flex;gap:5px;align-items:center}.jauge i{width:16px;height:16px;border-radius:50%;border:2px solid var(--vert);display:inline-block}.jauge i.on{background:var(--vert)}
+.jauge small{font-size:12px;margin:0 6px}
+#fiche ul.med{list-style:none;margin:0;padding:0}#fiche ul.med li::before{content:'\2605  ';color:#b8902a}
+.vt{width:100%;border-collapse:collapse;margin:16px 0;font-size:14px}.vt td{border:1px solid var(--vert);padding:6px 8px;vertical-align:top}.vt td.l{font-weight:700;width:6.5em}
+.bio{display:inline-block;background:var(--vert);color:#fff;font-weight:700;padding:0 6px;margin-left:6px}.nb{font-size:12px;margin-left:6px}
+.vg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 10px;align-items:center;font-size:13px;margin:6px 0 16px}.vg .tr{position:relative;height:6px;background:var(--vert)}.vg .tr i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--vert);transform:translate(-50%,-50%)}
+.retour{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font:700 15px var(--mono);color:#fff;background:var(--vert);border:0;padding:0 16px;cursor:pointer;box-shadow:2px 2px 0 var(--vert2)}
+#fermer{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:var(--vert);color:#fff;font:700 22px var(--mono);cursor:pointer}
+#fermer:focus-visible{outline:3px solid var(--vert2);outline-offset:2px}
+@media(max-width:900px){.grille{gap:14px}.grille>.carte{flex-basis:calc((100% - 14px)/2)}.defil{top:110px;width:46px;height:46px}.defil.g{left:-6px}.defil.d{right:-6px}.rang{padding:0}.carte .bt,.carte img{height:250px}.carte .fb img{height:250px}.st,.ar{font-size:13px}.nom{font-size:18px}
+ #fiche .boite{grid-template-columns:1fr;padding:56px 20px 24px}#fiche .bt{max-width:150px;margin:0 auto}}
+@media(max-width:420px){.nom{font-size:16px}.carte .bt,.carte img,.carte .fb img{height:210px}.st,.ar{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="test">Version test de la refonte – pas encore en ligne. Les bières viennent de l'Espace brasserie (copie du jour).</div>
+<header class="top">
+ <a class="logo" href="index.html"><img src="img/logo-icone.png" alt="" width="52" height="62"><b>La Brasserie<br>Stephanoise</b></a>
+ <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+ <nav class="menu" id="menu">
+  <a href="la-brasserie.html">La Brasserie</a>
+  <a href="nos-bieres.html" aria-current="page">Les bières</a>
+  <a href="services.html">Les services</a>
+  <a href="https://www.atelier-brassage.fr/">Ateliers de brassage</a>
+  <a href="contact.html">Contact/Boutique</a>
+ </nav>
+</header>
+<main id="liste"><p style="text-align:center">Chargement des bières…</p></main>
+<footer>
+ <div class="cols">
+  <div><p>La Brasserie Stéphanoise<br>15, rue Buffon<br>42100 — Saint-Étienne</p></div>
+  <div><p>La Brasserie Stéphanoise © 2026<br><a href="#">Mentions légales</a><br><a href="#">Conditions générales de vente</a></p></div>
+  <div><p>Contactez-nous :<br>06 58 72 68 09<br><a href="#">accéder au formulaire</a></p></div>
+ </div>
+ <p class="loi">L'abus d'alcool est dangereux pour la santé, à consommer avec modération.</p>
+</footer>
+<div id="fiche" hidden role="dialog" aria-modal="true" aria-labelledby="fNom"><div class="boite" id="fBoite"></div></div>
+<script>
+{
+const b=document.getElementById('burger'),m=document.getElementById('menu');
+b.addEventListener('click',()=>{const o=m.classList.toggle('open');b.setAttribute('aria-expanded',String(o))});
+const FAM=[
+ ['Classiques','Bières classiques','Des recettes incontournables et équilibrées. Disponibles toute l’année.'],
+ ['Spéciales','Bières spéciales','Celles qui ont un petit quelque chose en plus. Disponibles une grande partie de l’année.'],
+ ['Saisons','Bières de saison','Nos bières liées à un moment de l’année. Disponibles chaque année sur une saison.'],
+ ['Barriquées','Bières barriquées','Des créations maturées en fûts. Brassins uniques, disponibles sur un temps court.'],
+ ['Les collabs & éphémères du moment','Bières éphémères','Nos collaborations et envies du moment. Brassins uniques, disponibles sur un temps court.']];
+const BOT=new Set(['manu','gambelle','quinarelle','machuree','pimpignole','cafi','achapeu','coissou','ratapena','tabazut','ebariole','baronte','patere','hirondelle','jarjille','ebariole_b','ratapena_b','babets','onneipa','sumar','tilleul','tabazut_b','patere_b']);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=c=>/^#[0-9a-fA-F]{6}$/.test(c||'')?c:'#00b8a0';
+const deg=d=>esc(String(d||'').replace('°','').trim())+'% Vol.';
+const bouteille=x=>BOT.has(x.id)?`<img src="img/b_${esc(x.id)}.webp" alt="Bouteille ${esc(x.nom)}" width="170" height="370" loading="lazy">`:
+ `<span class="fb" role="img" aria-label="Bouteille ${esc(x.nom)}" style="--c:${col(x.couleur)}"><img src="img/b_manu.webp" alt="" width="170" height="370" loading="lazy"><b>${esc(x.nom.replace(/^(La |L'|L’|Le )/,'').toUpperCase())}</b></span>`;
+const st=x=>{const t=(x.type||'').split(' · ')[0];const c=x.categorie||'';const l1=!t||t===c?esc(c):t.toLowerCase().startsWith(c.toLowerCase())?esc(t):esc(c)+' | '+esc(t);return l1+(x.degre?`<br>${x.bio?'Bio — ':''}${deg(x.degre)}`:'')};
+let B=[];
+function carte(x){return `<a class="carte" href="nos-bieres/${esc(x.slug)}.html"><span class="bt">${bouteille(x)}</span><span class="nom">${esc(x.nom)}</span>${x.nouveaute?'<span class="neuf">Nouveau</span>':''}<span class="st">${st(x)}</span><span class="ar">${esc(x.aromes||x.accroche)}</span></a>`}
+function render(){
+ document.getElementById('liste').innerHTML=FAM.map(([k,t,s])=>{const l=B.filter(x=>x.famille===k).sort((a,b)=>(a.ordre||99)-(b.ordre||99));
+  const seul=false;
+  const note=seul?`<p class="note">Contactez-nous ou téléchargez le catalogue pour connaître les bières ${k==='Barriquées'?'barriquées':'éphémères'} disponibles actuellement.</p>`:'';
+  return l.length?`<section class="fam${seul?' seul':''}" id="${k==='Classiques'?'classiques':k==='Spéciales'?'speciales':k==='Saisons'?'saison':k==='Barriquées'?'barriquees':'ephemeres'}"><h2 class="pill">${t}</h2><p class="sous">${s}</p><div class="rang"><button class="defil g" type="button" aria-label="Bières précédentes" hidden>‹</button><div class="grille">${l.map(carte).join('')}</div><button class="defil d" type="button" aria-label="Bières suivantes" hidden>›</button></div>${note}</section>`:''}).join('');
+ const C=document.getElementById('liste');
+ C.querySelectorAll('.rang').forEach(r=>{const u=r.querySelector('.grille'),g=r.querySelector('.g'),d=r.querySelector('.d');
+  const maj=()=>{g.hidden=u.scrollLeft<10;d.hidden=u.scrollLeft+u.clientWidth>=u.scrollWidth-10};
+  const pas=s=>u.scrollBy({left:s*u.clientWidth*.9,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+  g.onclick=()=>pas(-1);d.onclick=()=>pas(1);u.addEventListener('scroll',maj,{passive:true});new ResizeObserver(maj).observe(u);maj();
+  u.tabIndex=0;u.setAttribute('aria-label','Bières, faire défiler');u.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();pas(1)}if(e.key==='ArrowLeft'){e.preventDefault();pas(-1)}});});
+}
+const jauge=(n,a,z)=>`<span class="jauge"><small>${a}</small>${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}<small>${z}</small></span>`;
+let dernier=null,retourTxt='Retour à la liste',retourUrl=null;
+function dispo(x){if(x.famille==='Barriquées')return 'En 75 cl, bouteilles numérotées';
+ const f=[...new Set((x.formats||[]).map(v=>/fût/i.test(v)?(/commande/i.test(v)?'fût sur commande':'fût'):/magnum/i.test(v)?'magnum':v.replace(/\s/g,'')))];
+ const l=f.length>1?f.slice(0,-1).join(', ')+' et '+f[f.length-1]:(f[0]||'');
+ return ({'Saisons':'De saison, en ','Les collabs & éphémères du moment':'Édition limitée, en '}[x.famille]||'Toute l’année, en ')+l;}
+const curseur=v=>v?`<div class="tr"><i style="left:${Math.max(2,Math.min(98,(+v-1)*24+2))}%"></i></div>`:'<div></div>';
+function tableau(x){return `<table class="vt"><tr><td class="l">Catég.</td><td>${esc(x.categorie)}</td><td class="l">Alc.</td><td>${deg(x.degre)}${x.bio?'<span class="bio">BIO</span>':'<span class="nb">non bio</span>'}</td></tr>
+ <tr><td class="l">Type</td><td colspan="3">${esc(x.type)}</td></tr><tr><td class="l">Dispo.</td><td colspan="3">${esc(dispo(x))}</td></tr>
+ ${x.aromes?`<tr><td class="l">Arômes</td><td colspan="3">${esc(x.aromes)}</td></tr>`:''}</table>
+ ${x.amertume||x.sucre_sec?`<div class="vg"><span>Peu amère</span>${curseur(x.amertume)}<span>Très amère</span><span>Sucrée</span>${curseur(x.sucre_sec)}<span>Sèche</span></div>`:''}`}
+function ouvrir(id,push){const x=B.find(y=>y.id===id);if(!x)return;
+ document.getElementById('fBoite').innerHTML=`<button id="fermer" type="button" aria-label="Fermer">×</button><div class="bt">${bouteille(x)}</div><div>
+ <h2 class="pill" id="fNom">${esc(x.nom)}</h2><p class="acc">${esc(x.accroche)}</p><p>${esc(x.description)}</p>
+ ${tableau(x)}${x.medailles&&x.medailles.length?`<ul class="med">${x.medailles.map(y=>'<li>'+esc(y)+'</li>').join('')}</ul>`:''}
+ <button type="button" class="retour" id="retour">${retourTxt}</button></div>`;
+ const f=document.getElementById('fiche');f.hidden=false;document.getElementById('fermer').focus();
+ document.getElementById('fermer').onclick=fermer;document.getElementById('retour').onclick=fermer;if(push)history.replaceState(null,'','#biere-'+id);}
+function fermer(){document.getElementById('fiche').hidden=true;if(retourUrl){location.href=retourUrl;return}history.replaceState(null,'',location.pathname);if(dernier)dernier.focus();}
+document.getElementById('liste').addEventListener('click',e=>{const c=e.target.closest('.carte');if(!c)return;dernier=c;ouvrir(c.dataset.id,true)});
+document.getElementById('fiche').addEventListener('click',e=>{if(e.target.id==='fiche')fermer()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!document.getElementById('fiche').hidden)fermer()});
+const hash=()=>{const h=location.hash.match(/^#(biere|fut)-([a-z0-9_]+)$/);if(!h)return;const y=B.find(z=>z.id===h[2]);if(y){location.replace('nos-bieres/'+y.slug+'.html'+(h[1]==='fut'?'#fut':''));return}if(h[1]==='fut'){retourTxt='Retour aux bières en fût';retourUrl='location-tireuse.html#bieres-fut'}else{retourTxt='Retour à la liste';retourUrl=null}ouvrir(h[2],false)};
+window.addEventListener('hashchange',hash);
+fetch('bieres.json').then(r=>r.json()).then(d=>{B=Array.isArray(d)?d:[];render();hash()}).catch(()=>{document.getElementById('liste').innerHTML='<p style="text-align:center">Liste des bières indisponible pour le moment.</p>'});
+}
+</script>
+<script src="vivant.js" defer></script>
+</body>
+</html>

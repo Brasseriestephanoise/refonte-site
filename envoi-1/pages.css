@@ -1,0 +1,57 @@
+main{overflow-x:clip}
+.collage{container-type:inline-size;position:relative;isolation:isolate}
+.it{position:absolute;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);width:calc(var(--w)*1cqw);z-index:var(--z);margin:0}
+.ph img{width:100%;height:auto}
+.tx p{margin:0;font-size:max(13px,calc(var(--fs)*1cqw));line-height:var(--lh,1.6);color:var(--vert)}
+.tx b{font-weight:700}
+.tx a{color:var(--vert);text-underline-offset:4px;font-weight:700}
+.ti{left:calc(var(--cx)*1cqw);transform:translateX(-50%);width:max-content;max-width:90cqw;font-size:inherit}
+.ti .pill{font-size:clamp(26px,2.32cqw,44px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* formulaire */
+.frm{display:grid;gap:0;font-size:14px;color:var(--vert)}
+.frm .qui{border:0;padding:0;margin:0 0 18px;display:grid;gap:8px}
+.frm label{font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-size:13px}
+.frm>label{display:grid;grid-template-columns:9.5em minmax(0,1fr);align-items:center;border-bottom:3px solid var(--vert);min-height:52px;gap:10px}
+.frm input:not([type]),.frm input[type=tel],.frm input[type=email],.frm textarea{font:16px var(--mono);color:var(--vert2);background:transparent;border:0;padding:8px 0;width:100%}
+.frm input:focus-visible,.frm textarea:focus-visible{outline:2px solid var(--vert2);outline-offset:2px}
+.frm>label:has(textarea){grid-template-columns:1fr;align-items:start;padding-top:12px;border:3px solid var(--vert);border-top:0;padding-inline:10px}
+.frm input[type=radio],.frm input[type=checkbox]{width:18px;height:18px;accent-color:var(--vert);vertical-align:-3px;margin:0 8px 0 0}
+.frm .nl{border:0;display:block;margin-top:14px;text-transform:none;font-size:14px}
+.frm .ast{font-size:12px;margin:8px 0 14px}
+.frm button{justify-self:start;font:700 15px var(--mono);color:#fff;background:var(--vert);border:0;min-height:44px;padding:0 26px;cursor:pointer;box-shadow:2px 2px 0 var(--vert2)}
+.frm .msg{min-height:1.4em;margin:10px 0 0;font-weight:700}
+/* bières en fût */
+.rang{position:relative;padding:0 60px}
+.grille{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 4px 12px;justify-content:safe center}
+.grille::-webkit-scrollbar{display:none}
+.carte{flex:0 0 200px;scroll-snap-align:start;text-decoration:none;color:inherit;text-align:center;display:flex;flex-direction:column;align-items:center}
+.carte img{height:330px;width:auto;transform:translateX(20%)}
+.carte .nom{display:inline-block;background:#fff;font:700 19px/1.15 var(--titre);text-transform:uppercase;color:var(--vert);padding:2px 8px;margin-top:22px}
+.carte .st{font-weight:700;font-size:13px;line-height:1.4;margin-top:8px;color:var(--vert)}
+.carte:focus-visible{outline:3px solid var(--vert2);outline-offset:6px}
+.defil{position:absolute;top:130px;z-index:3;width:52px;height:52px;border-radius:50%;border:0;background:var(--rose);color:var(--vert);font:700 28px/1 var(--titre);cursor:pointer;box-shadow:2px 2px 0 var(--vert2);display:grid;place-items:center}
+.defil.g{left:0}.defil.d{right:0}
+@media(max-width:900px){
+ .collage{container-type:normal;height:auto!important;padding:24px max(5vw,16px) 48px;display:flex;flex-direction:column;gap:26px}
+ .it{position:relative;left:auto!important;top:auto;width:100%;transform:none}
+ .ph{width:var(--mw);margin-left:var(--ml);margin-right:var(--mr)}
+ .tx p{font-size:15px}
+ .ti{align-self:center;max-width:100%}
+ .ti .pill{font-size:28px}
+ .rang{padding:0}.defil{top:110px;width:46px;height:46px}.defil.g{left:-6px}.defil.d{right:-6px}
+ .carte{flex-basis:calc((100% - 28px)/2)}.carte img{height:250px}
+ .frm>label{grid-template-columns:1fr;gap:0;padding-top:8px}
+}
+@media(min-width:901px){
+ .futs .carte{flex-basis:13.5cqw}
+ .futs .carte img{height:19.27cqw}
+ .futs .carte .nom{font-size:max(14px,1.1cqw);margin-top:1.2cqw}
+ .futs .carte .st{font-size:max(11px,.75cqw)}
+ .futs .defil{top:8cqw}
+ .frm>label{min-height:max(38px,2.86cqw)}
+}
+.ph{position:absolute}.ph .ov{position:absolute;height:auto}
+@media(max-width:900px){.ph{position:relative}}
+.tx a.btn{display:inline-block;margin-top:6px;background:var(--vert);color:#fff;text-decoration:none;padding:10px 16px;min-height:44px;box-shadow:2px 2px 0 var(--vert2);line-height:1.4}
+.tx a.btn:hover{background:var(--vert2)}
